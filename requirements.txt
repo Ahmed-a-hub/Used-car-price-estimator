@@ -1,0 +1,15 @@
+# Scraping
+requests
+beautifulsoup4
+lxml
+
+# Cleaning and EDA
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+jupyter
+
+# Final Word document
+python-docx

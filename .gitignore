@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Downloaded web pages (large, can be downloaded again)
+cache/
+
+# Submission zip
+*.zip
