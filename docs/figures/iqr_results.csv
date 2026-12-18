@@ -1,0 +1,5 @@
+Column,Country,Q1,Q3,Lower fence,Upper fence,Flagged,Flagged %
+price_lakh,Pakistan,10.2,33.4,-24.4,68.1,14,5.9
+price_lakh,UAE,20.7,68.1,-50.4,139.2,4,8.2
+mileage_km,Pakistan,37500.0,150000.0,-131250.0,318750.0,6,2.5
+mileage_km,UAE,33000.0,147300.0,-138450.0,318750.0,0,0.0

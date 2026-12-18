@@ -1,0 +1,8 @@
+The clean dataset has 288 ads: 239 from Pakistan and 49 from the UAE.
+The median asking price is 19.5 lakh in Pakistan and 37.5 lakh in the UAE (converted to rupees).
+The average price is 28.0 lakh in Pakistan and 56.3 lakh in the UAE. Where the average is far above the median, a few expensive cars are pulling it up.
+The most common makes are Suzuki (83), Honda (53), Toyota (52) in Pakistan and Peugeot (5), Ford (5), Nissan (5) in the UAE.
+The correlation between price and age is -0.70 in Pakistan and -0.77 in the UAE.
+The correlation between price and mileage is -0.12 in Pakistan and -0.68 in the UAE. Pakistani mileage is only approximate.
+The median car is 12 years old in Pakistan and 6 years old in the UAE.
+The IQR rule flagged 14 prices in Pakistan and 4 in the UAE. We kept them.
