@@ -17,6 +17,54 @@ trained yet.
 | M. Nouman Altaf | Data cleaning lead: CarSwitch scraper, cleaning notebook, clean dataset. Later: feature selection, model training and tuning |
 | Rana Abdullah | EDA & documentation lead: EDA notebook, charts, data dictionary, reports. Later: React frontend and charts |
 
+## Status of the data
+
+**The dataset does not have 2,500 records yet.** The exact counts are in
+`dataset/processed/cleaning_log.csv`. All rows are real ads. Large Pakistani sites forbid
+scraping and CarSwitch stopped answering our scraper, so we need written permission or
+another source. Details are in `docs/data_sources.md`.
+
+## Sources
+
+| Source | Country |
+|---|---|
+| [Motors.pk](https://www.motors.pk) | Pakistan |
+| [CarSwitch](https://carswitch.com) | United Arab Emirates |
+
+Exchange rate: [Rates By Exchange Rate API](https://www.exchangerate-api.com).
+
 ## How to run
 
-To be completed at the end of Deliverable 1.
+You need Python 3.11 or newer. Run these commands in the project folder (Windows):
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+To repeat the analysis with the data in this project:
+
+1. `python src/scraping/merge_sources.py`
+2. Open `notebooks/cleaning_used_cars.ipynb` and run all cells.
+3. Open `notebooks/eda_used_cars.ipynb` and run all cells.
+4. `python src/reports/build_report.py` creates the Word document.
+
+To collect new ads (first read `docs/data_sources.md`):
+
+1. `python src/scraping/robots_check.py`
+2. `python src/scraping/motorspk_scraper.py --resume`
+
+`--limit 20` opens only 20 ads, for a test. `--resume` keeps the ads that are already saved.
+Do not run `carswitch_scraper.py` again without permission from CarSwitch.
+
+## Folders
+
+| Folder | What is inside |
+|---|---|
+| `src/scraping/` | robots.txt check, the two scrapers and the merge script |
+| `src/reports/` | Script that creates the Word document |
+| `dataset/raw/` | Ads exactly as collected, and the log of every request |
+| `dataset/processed/` | Clean dataset and the log of cleaning steps |
+| `notebooks/` | Cleaning and EDA notebooks |
+| `docs/` | Report, sources, data dictionary, viva notes and chart images |

@@ -38,8 +38,15 @@ We also rejected these sites after reading their terms or robots.txt:
 | Car Junction | Terms are fine, but 7 of the 8 pages we sampled show no price |
 | CarMandi | Too few ads (about 300 pages) |
 
-**Limitation:** Motors.pk has only a few hundred live ads, so most of our data is
-from the UAE. The two markets have different taxes, import rules and prices. We
+**CarSwitch stopped us.** At the normal speed it answered with HTTP 202 instead of the
+page. We waited and tried once more at 9 to 12 seconds per page, and it did the same
+after a few minutes. We did not try to get around this. We keep only the ads it had
+already given us, and we will not continue without its permission.
+
+**Limitation:** Motors.pk has only a few hundred live ads and CarSwitch gave us only a
+few, so we do not yet have the 2,500 records the course asks for. The CarSwitch ads are
+the first ones in its sitemap (mostly the oldest), so they do not represent the whole
+site. The two markets have different taxes, import rules and prices. We
 keep a `country` column and never treat a UAE price as a Pakistani price.
 
 ## robots.txt result
