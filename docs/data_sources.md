@@ -1,18 +1,46 @@
 # Data sources and permissions
 
-We collect our own data from two Pakistani websites. No ready-made datasets are used.
+We collect our own data from two used-car websites. No ready-made datasets are used.
 
 ## Sources
 
-| Source | Website | How we find the ads | What we take |
+| Source | Country | How we find the ads | What we take |
 |---|---|---|---|
-| PakWheels | https://www.pakwheels.com | Used-car sitemap listed in robots.txt (`used_car_pages_sitemap_index.xml.gz`) | Details shown on each used-car ad page |
-| OLX Pakistan | https://www.olx.com.pk | Ads sitemap listed in robots.txt (`sitemaps/ads-index.xml`, files `ads-cars-1.xml` and `ads-cars-2.xml`) | Details shown on each used-car ad page |
+| Motors.pk (https://www.motors.pk) | Pakistan | The site's own "Next" button address (`load-content.php`) | Details shown on each used-car ad page |
+| CarSwitch (https://carswitch.com) | United Arab Emirates | Ads sitemap listed in robots.txt (`sitemap/detail_pages.xml`), English pages only | Car details in the page's public schema.org data, plus the ad's creation date |
 
-Planned fields from each ad: ad ID, ad link, title, make, model, version, year,
-mileage, fuel type, transmission, engine size, body type, colour, assembly,
-registered city, city, price and ad date. If a site does not show a field, we
-leave it empty.
+Fields from each ad: ad ID, ad link, title, make, model, version, year, mileage,
+fuel type, transmission, engine size, body type, colour, city, price and ad date.
+If a site does not show a field, we leave it empty.
+
+## Why we did not use PakWheels and OLX
+
+Our first plan was PakWheels and OLX Pakistan. Their robots.txt files allow ad
+pages, but robots.txt is not the same as the Terms of Service:
+
+- **PakWheels:** the terms (https://www.pakwheels.com/main/terms) say users must not
+  access the website "through automated means including robot, deep link, page scrape
+  etc."
+- **OLX Pakistan:** the home page answered our scraper with HTTP 401 (not
+  authorised), and we could not find and read its terms.
+
+We also rejected these sites after reading their terms or robots.txt:
+
+| Site | Reason |
+|---|---|
+| Gari.pk | Terms forbid "automated means including robot, deep link, page scrape" |
+| FameWheels | Terms forbid using the site through "unfair automated means" |
+| DrivePK | Terms forbid access "by any means other than through the interface" |
+| Autohub.pk, SBT Japan, Be Forward, Every Car, Royal Trading, SAT Japan | Terms forbid copying or using the site's content |
+| Autocom Japan, JDMBuySell | Terms forbid automatic data collection |
+| PicknBuy24 | Terms allow personal use of its information only |
+| Japan Partner | robots.txt says `ai-train=no`, and we will train models later |
+| Car Junction | Terms are fine, but 7 of the 8 pages we sampled show no price |
+| CarMandi | Too few ads (about 300 pages) |
+
+**Limitation:** Motors.pk has only a few hundred live ads, so most of our data is
+from the UAE. The two markets have different taxes, import rules and prices. We
+keep a `country` column and never treat a UAE price as a Pakistani price.
 
 ## robots.txt result
 
@@ -20,28 +48,21 @@ Checked on 2026-12-19 with `python src/scraping/robots_check.py`.
 
 | Site | Page | Result |
 |---|---|---|
-| PakWheels | Used-car sitemap | Allowed |
-| PakWheels | Used-car ad page | Allowed |
-| PakWheels | URLs with `sortby=` or `nf=true`, and `.json` URLs | Blocked |
-| OLX | Ads sitemap and cars sitemap | Allowed |
-| OLX | Ad page (`/item/...`) | Allowed |
-| OLX | `/api/`, `/profile/` and car filter URLs | Blocked |
-
-Notes:
-
-- PakWheels robots.txt does not block every `?page=` URL. It only lists one
-  specific page. We still do not use paginated search pages, because the sitemap
-  already gives us the ad links.
-- robots.txt is not the same as the Terms of Service. Both must be checked.
+| Motors.pk | List of ads (`load-content.php`) | Allowed |
+| Motors.pk | Used-car ad page | Allowed |
+| Motors.pk | Login page (`auth.php`) | Blocked |
+| CarSwitch | Ads sitemap | Allowed |
+| CarSwitch | Used-car ad page | Allowed |
+| CarSwitch | Search pages with sorting or filters | Blocked |
 
 ## Rate limit
 
 - One request at a time for each website, with a random wait of 3 to 6 seconds
-  between requests.
-- If a site answers with HTTP 403 (forbidden) or 429 (too many requests), the
-  scraper stops and does not retry.
-- Downloaded pages are saved in `cache/`, so the same page is not downloaded again.
-- We do not bypass logins, CAPTCHAs or paywalls.
+  before each request.
+- If a site answers with HTTP 401, 403 or 429, the scraper stops and does not retry.
+- Downloaded ad pages are saved in `cache/`, so the same page is not downloaded again.
+- We do not bypass logins, CAPTCHAs or paywalls, and we do not pretend to be a
+  normal web browser.
 
 ## Personal data we do not collect
 
@@ -52,14 +73,15 @@ Notes:
 - Exact addresses (we only keep the city)
 - Links to seller profiles
 
-Downloaded pages in `cache/` may contain some of this information. That folder
-stays on our own computer and is never uploaded to GitHub.
+Downloaded pages in `cache/` may contain some of this information. That folder stays
+on our own computer and is never uploaded to GitHub.
 
 ## Terms of Service review
 
-To be filled in by a team member after reading the terms on each website.
-
 | Source | ToS page link | What it says about automated access | Checked by | Date |
 |---|---|---|---|---|
-| PakWheels | | | | |
-| OLX Pakistan | | | | |
+| Motors.pk | https://www.motors.pk/terms.php | No rule about automated access or copying listing facts. Section 8 protects the site's design, branding, text and original materials, so we do not take photos or descriptions. | Claude Code (AI assistant); to be confirmed by a team member | 2026-12-19 |
+| CarSwitch | https://carswitch.com/termsandconditions | No rule about automated access or copying listing facts. | Claude Code (AI assistant); to be confirmed by a team member | 2026-12-19 |
+
+"No rule against it" is not the same as written permission. If either site asks us to
+stop or to remove the data, we will do so.

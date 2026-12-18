@@ -14,8 +14,8 @@ MAX_DELAY = 6
 REQUEST_TIMEOUT = 30
 
 # If the site answers with one of these codes, stop the whole run (no retry).
-# 403 = forbidden, 429 = too many requests.
-STOP_STATUS_CODES = (403, 429)
+# 401 = not authorised, 403 = forbidden, 429 = too many requests.
+STOP_STATUS_CODES = (401, 403, 429)
 
 # --- File paths ---
 # This file is in src/scraping/, so the project folder is two levels above it.
@@ -23,8 +23,8 @@ PROJECT_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = PROJECT_DIR / "dataset" / "raw"
 CACHE_DIR = PROJECT_DIR / "cache"
 
-PAKWHEELS_CSV = RAW_DIR / "pakwheels_raw.csv"
-OLX_CSV = RAW_DIR / "olx_raw.csv"
+MOTORSPK_CSV = RAW_DIR / "motorspk_raw.csv"
+CARSWITCH_CSV = RAW_DIR / "carswitch_raw.csv"
 COMBINED_CSV = RAW_DIR / "combined_raw.csv"
 SCRAPE_LOG_CSV = RAW_DIR / "scrape_log.csv"
 

@@ -19,22 +19,17 @@ from settings import REQUEST_TIMEOUT, USER_AGENT
 
 # URLs we plan to use, and URLs we must avoid: (url, should it be allowed?)
 EXAMPLE_URLS = [
-    # PakWheels: the sitemap and the ad pages
-    ("https://www.pakwheels.com/used_car_pages_sitemap_index.xml.gz", True),
-    ("https://www.pakwheels.com/used_cars_detail_pages_sitemap.xml.gz", True),
-    ("https://www.pakwheels.com/used-cars/honda-city-2018-for-sale-in-karachi-12240145", True),
-    # PakWheels: things we must not open
-    ("https://www.pakwheels.com/used-cars/search/-/?sortby=price-asc", False),
-    ("https://www.pakwheels.com/used-cars/search/-/?nf=true", False),
-    ("https://www.pakwheels.com/used-cars/search.json", False),
-    # OLX: the sitemap and the ad pages
-    ("https://www.olx.com.pk/sitemaps/ads-index.xml", True),
-    ("https://www.olx.com.pk/sitemaps/ads-cars-1.xml", True),
-    ("https://www.olx.com.pk/item/toyota-raize-2020-iid-1122490098", True),
-    # OLX: things we must not open
-    ("https://www.olx.com.pk/api/listing", False),
-    ("https://www.olx.com.pk/cars_c84?filter=year_between_2015_to_2020", False),
-    ("https://www.olx.com.pk/profile/example", False),
+    # Motors.pk: the list of ads and the ad pages
+    ("https://www.motors.pk/load-content.php?last_id=8446", True),
+    ("https://www.motors.pk/used-cars/toyota-corolla-2014-for-sale-in-karachi-8446.htm", True),
+    # Motors.pk: things we must not open
+    ("https://www.motors.pk/auth.php", False),
+    # CarSwitch: the sitemap and the ad pages
+    ("https://carswitch.com/sitemap/detail_pages.xml", True),
+    ("https://carswitch.com/dubai/used-car/mercedes/s500/2015/927402", True),
+    # CarSwitch: things we must not open
+    ("https://carswitch.com/uae/used-cars/search?sort=price", False),
+    ("https://carswitch.com/uae/used-cars/search?minyear=2015", False),
 ]
 
 
