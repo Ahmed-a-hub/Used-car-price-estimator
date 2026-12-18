@@ -1,7 +1,7 @@
 """Downloads pages politely. Both scrapers use these functions.
 
 For every page we: check robots.txt, use the saved copy if we already have one,
-wait 3 to 6 seconds, download, write a line in the log, and stop the whole run
+wait a few seconds, download, write a line in the log, and stop the whole run
 if the website refuses us.
 """
 
@@ -10,6 +10,7 @@ import hashlib
 import random
 import time
 from datetime import datetime
+from urllib.parse import urlsplit
 
 import requests
 
@@ -18,7 +19,7 @@ from robots_check import is_allowed
 
 
 class SiteRefused(Exception):
-    """The website told us to stop (HTTP 401, 403 or 429)."""
+    """The website told us to stop (see STOP_STATUS_CODES in settings.py)."""
 
 
 session = requests.Session()
@@ -52,7 +53,9 @@ def fetch(url, use_cache=True):
         saved_at = datetime.fromtimestamp(cache_file.stat().st_mtime)
         return cache_file.read_text(encoding="utf-8"), saved_at.isoformat(timespec="seconds")
 
-    time.sleep(random.uniform(settings.MIN_DELAY, settings.MAX_DELAY))
+    delays = settings.SLOWER_SITES.get(urlsplit(url).netloc,
+                                       (settings.MIN_DELAY, settings.MAX_DELAY))
+    time.sleep(random.uniform(*delays))
     try:
         response = session.get(url, timeout=settings.REQUEST_TIMEOUT)
         status = response.status_code

@@ -10,12 +10,16 @@ USER_AGENT = "UsedCarPriceStudentProject/1.0 (university data science project)"
 MIN_DELAY = 3
 MAX_DELAY = 6
 
+# CarSwitch stopped answering at the normal speed, so we go slower there.
+SLOWER_SITES = {"carswitch.com": (9, 12)}
+
 # Give up on a page if the site does not answer within this many seconds.
 REQUEST_TIMEOUT = 30
 
 # If the site answers with one of these codes, stop the whole run (no retry).
-# 401 = not authorised, 403 = forbidden, 429 = too many requests.
-STOP_STATUS_CODES = (401, 403, 429)
+# 401 = not authorised, 403 = forbidden, 429 = too many requests,
+# 202 = the firewall sent a "please wait" answer instead of the page.
+STOP_STATUS_CODES = (202, 401, 403, 429)
 
 # --- File paths ---
 # This file is in src/scraping/, so the project folder is two levels above it.

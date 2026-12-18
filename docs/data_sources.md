@@ -58,8 +58,9 @@ Checked on 2026-12-19 with `python src/scraping/robots_check.py`.
 ## Rate limit
 
 - One request at a time for each website, with a random wait of 3 to 6 seconds
-  before each request.
-- If a site answers with HTTP 401, 403 or 429, the scraper stops and does not retry.
+  before each request. CarSwitch stopped answering at that speed (HTTP 202), so we
+  wait 9 to 12 seconds there.
+- If a site answers with HTTP 202, 401, 403 or 429, the scraper stops and does not retry.
 - Downloaded ad pages are saved in `cache/`, so the same page is not downloaded again.
 - We do not bypass logins, CAPTCHAs or paywalls, and we do not pretend to be a
   normal web browser.
