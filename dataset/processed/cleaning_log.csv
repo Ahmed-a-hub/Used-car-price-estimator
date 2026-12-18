@@ -1,0 +1,8 @@
+Step,Rows before,Rows after,Removed,Reason
+Load raw ads,326,326,0,Starting point
+Remove repeated ad IDs,326,326,0,The same ad collected twice
+Remove repeated cars,326,324,2,"Same make, model, year, mileage, price and city"
+"Remove ads without price, make, model or year",324,288,36,Basic facts must not be guessed
+Remove future years,288,288,0,A model year after 2027 is not possible
+Remove very low prices,288,288,0,"Below PKR 100,000 is not a real car price"
+Remove very high mileage,288,288,0,"Above 1,000,000 km is a typing mistake"
