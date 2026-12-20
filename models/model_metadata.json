@@ -1,0 +1,526 @@
+{
+  "model_name": "Ridge",
+  "best_params": {
+    "alpha": 0.001,
+    "min_frequency": 1
+  },
+  "target": "price_pkr (model trained on log(price), predictions in PKR)",
+  "features": [
+    "car_age",
+    "mileage_km",
+    "mileage_per_year",
+    "engine_cc",
+    "country",
+    "make",
+    "model",
+    "fuel_type",
+    "transmission",
+    "city",
+    "color"
+  ],
+  "numeric_features": [
+    "car_age",
+    "mileage_km",
+    "mileage_per_year",
+    "engine_cc"
+  ],
+  "categorical_features": [
+    "country",
+    "make",
+    "model",
+    "fuel_type",
+    "transmission",
+    "city",
+    "color"
+  ],
+  "derived_features": {
+    "car_age": "2026 - year",
+    "mileage_per_year": "mileage_km / max(car_age, 1)"
+  },
+  "reference_year": 2026,
+  "preprocessing": {
+    "imputer": "knn",
+    "scaling": true,
+    "rare_category_min_ads": 5
+  },
+  "split": "random 80/20, stratified by country; 5-fold KFold CV; random_state 42",
+  "cv_metrics": {
+    "MAE": 1215824.6469448577,
+    "RMSE": 2461586.7785322163,
+    "R2": 0.532800391185922,
+    "MAPE": 0.47247741058007964
+  },
+  "test_metrics": {
+    "Model": "Ridge",
+    "Test cars": 58,
+    "MAE_pkr": 1012786,
+    "RMSE_pkr": 1689713,
+    "R2": 0.777,
+    "MAPE_pct": 37.4,
+    "Median_pct_error": 26.3,
+    "CV_MAE_pkr": 1215825
+  },
+  "train_rows": 230,
+  "test_rows": 58,
+  "training_date": "2026-12-20",
+  "sklearn_version": "1.10.0",
+  "xgboost_version": "3.4.1",
+  "training_ranges": {
+    "year": [
+      1984,
+      2025
+    ],
+    "mileage_km": [
+      2000.0,
+      500000.0
+    ],
+    "price_pkr": [
+      160000.0,
+      26000000.0
+    ]
+  },
+  "defaults": {
+    "country": "Pakistan",
+    "make": "Suzuki",
+    "model": "Civic",
+    "fuel_type": "Petrol",
+    "transmission": "Automatic",
+    "city": "Karachi",
+    "color": "White"
+  },
+  "trust_rules": [
+    "make/model with fewer than 5 training ads",
+    "year or mileage outside training range",
+    "predicted price outside training price range",
+    "UAE cars: rough guide only"
+  ],
+  "make_counts": {
+    "Suzuki": 66,
+    "Toyota": 45,
+    "Honda": 43,
+    "Daihatsu": 17,
+    "Kia": 7,
+    "Mercedes-Benz": 7,
+    "Nissan": 5,
+    "BMW": 4,
+    "Hyundai": 4,
+    "Ford": 4,
+    "Peugeot": 3,
+    "Chevrolet": 3,
+    "Audi": 3,
+    "Volvo": 2,
+    "Porsche": 2,
+    "Renault": 2,
+    "Changan": 2,
+    "FAW": 2,
+    "Jeep": 2,
+    "JAC": 2,
+    "DFSK": 1,
+    "MINI": 1,
+    "Lexus": 1,
+    "Tesla": 1,
+    "Land Rover": 1
+  },
+  "make_model_counts": [
+    {
+      "make": "Audi",
+      "model": "A4",
+      "count": 1
+    },
+    {
+      "make": "Audi",
+      "model": "Q5",
+      "count": 1
+    },
+    {
+      "make": "Audi",
+      "model": "Q8",
+      "count": 1
+    },
+    {
+      "make": "BMW",
+      "model": "120",
+      "count": 1
+    },
+    {
+      "make": "BMW",
+      "model": "X5 M",
+      "count": 1
+    },
+    {
+      "make": "BMW",
+      "model": "X6",
+      "count": 1
+    },
+    {
+      "make": "BMW",
+      "model": "X7",
+      "count": 1
+    },
+    {
+      "make": "Changan",
+      "model": "Alsvin",
+      "count": 1
+    },
+    {
+      "make": "Changan",
+      "model": "Oshan",
+      "count": 1
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "count": 1
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Joy",
+      "count": 1
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Traverse",
+      "count": 1
+    },
+    {
+      "make": "DFSK",
+      "model": "Glory",
+      "count": 1
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Charade",
+      "count": 3
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Cuore",
+      "count": 7
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Mira",
+      "count": 6
+    },
+    {
+      "make": "Daihatsu",
+      "model": "Terios Kid",
+      "count": 1
+    },
+    {
+      "make": "FAW",
+      "model": "Carrier",
+      "count": 1
+    },
+    {
+      "make": "FAW",
+      "model": "V2",
+      "count": 1
+    },
+    {
+      "make": "Ford",
+      "model": "EcoSport",
+      "count": 1
+    },
+    {
+      "make": "Ford",
+      "model": "Edge",
+      "count": 2
+    },
+    {
+      "make": "Ford",
+      "model": "Expedition",
+      "count": 1
+    },
+    {
+      "make": "Honda",
+      "model": "Accord",
+      "count": 1
+    },
+    {
+      "make": "Honda",
+      "model": "Airwave",
+      "count": 1
+    },
+    {
+      "make": "Honda",
+      "model": "City",
+      "count": 14
+    },
+    {
+      "make": "Honda",
+      "model": "Civic",
+      "count": 26
+    },
+    {
+      "make": "Honda",
+      "model": "Vezel",
+      "count": 1
+    },
+    {
+      "make": "Hyundai",
+      "model": "Santro",
+      "count": 3
+    },
+    {
+      "make": "Hyundai",
+      "model": "Terracan",
+      "count": 1
+    },
+    {
+      "make": "JAC",
+      "model": "JS4",
+      "count": 1
+    },
+    {
+      "make": "JAC",
+      "model": "JS6",
+      "count": 1
+    },
+    {
+      "make": "Jeep",
+      "model": "Grand Cherokee",
+      "count": 1
+    },
+    {
+      "make": "Jeep",
+      "model": "Wrangler",
+      "count": 1
+    },
+    {
+      "make": "Kia",
+      "model": "Picanto",
+      "count": 5
+    },
+    {
+      "make": "Kia",
+      "model": "Pride",
+      "count": 1
+    },
+    {
+      "make": "Kia",
+      "model": "Sportage",
+      "count": 1
+    },
+    {
+      "make": "Land Rover",
+      "model": "Evoque",
+      "count": 1
+    },
+    {
+      "make": "Lexus",
+      "model": "ES-Series",
+      "count": 1
+    },
+    {
+      "make": "MINI",
+      "model": "Countryman",
+      "count": 1
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "A35 AMG",
+      "count": 1
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "C Class",
+      "count": 2
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "CLA250",
+      "count": 2
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "E Class",
+      "count": 1
+    },
+    {
+      "make": "Mercedes-Benz",
+      "model": "S Class",
+      "count": 1
+    },
+    {
+      "make": "Nissan",
+      "model": "DAYZ",
+      "count": 1
+    },
+    {
+      "make": "Nissan",
+      "model": "Pathfinder",
+      "count": 1
+    },
+    {
+      "make": "Nissan",
+      "model": "Patrol",
+      "count": 2
+    },
+    {
+      "make": "Nissan",
+      "model": "Sunny",
+      "count": 1
+    },
+    {
+      "make": "Peugeot",
+      "model": "2008",
+      "count": 2
+    },
+    {
+      "make": "Peugeot",
+      "model": "3008",
+      "count": 1
+    },
+    {
+      "make": "Porsche",
+      "model": "Cayenne S",
+      "count": 1
+    },
+    {
+      "make": "Porsche",
+      "model": "Macan",
+      "count": 1
+    },
+    {
+      "make": "Renault",
+      "model": "Captur",
+      "count": 1
+    },
+    {
+      "make": "Renault",
+      "model": "Dokker",
+      "count": 1
+    },
+    {
+      "make": "Suzuki",
+      "model": "Alto",
+      "count": 20
+    },
+    {
+      "make": "Suzuki",
+      "model": "Baleno",
+      "count": 1
+    },
+    {
+      "make": "Suzuki",
+      "model": "Bolan",
+      "count": 2
+    },
+    {
+      "make": "Suzuki",
+      "model": "Cultus",
+      "count": 10
+    },
+    {
+      "make": "Suzuki",
+      "model": "FX",
+      "count": 1
+    },
+    {
+      "make": "Suzuki",
+      "model": "Khyber",
+      "count": 3
+    },
+    {
+      "make": "Suzuki",
+      "model": "Liana",
+      "count": 3
+    },
+    {
+      "make": "Suzuki",
+      "model": "Margalla",
+      "count": 1
+    },
+    {
+      "make": "Suzuki",
+      "model": "Mehran",
+      "count": 11
+    },
+    {
+      "make": "Suzuki",
+      "model": "Ravi",
+      "count": 2
+    },
+    {
+      "make": "Suzuki",
+      "model": "Swift",
+      "count": 6
+    },
+    {
+      "make": "Suzuki",
+      "model": "Wagon R",
+      "count": 6
+    },
+    {
+      "make": "Tesla",
+      "model": "Model S",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "Belta",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "Camry",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "count": 26
+    },
+    {
+      "make": "Toyota",
+      "model": "Crown",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "Fortuner",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "HiLux",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "LandCruiser",
+      "count": 2
+    },
+    {
+      "make": "Toyota",
+      "model": "Passo",
+      "count": 4
+    },
+    {
+      "make": "Toyota",
+      "model": "Prado",
+      "count": 2
+    },
+    {
+      "make": "Toyota",
+      "model": "Prius",
+      "count": 1
+    },
+    {
+      "make": "Toyota",
+      "model": "Vitz",
+      "count": 2
+    },
+    {
+      "make": "Toyota",
+      "model": "Yaris",
+      "count": 3
+    },
+    {
+      "make": "Volvo",
+      "model": "XC60",
+      "count": 2
+    }
+  ]
+}
