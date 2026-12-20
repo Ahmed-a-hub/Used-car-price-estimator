@@ -1,0 +1,2 @@
+Model,Test cars,MAE_pkr,RMSE_pkr,R2,MAPE_pct,Median_pct_error,CV_MAE_pkr
+Ridge,58,1012786,1689713,0.777,37.4,26.3,1215825
