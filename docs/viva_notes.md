@@ -79,3 +79,44 @@ also read the oldest links first.
 - These are asking prices, not sale prices.
 - The UAE is a different market and must not be used to price Pakistani cars.
 - The UAE ads are a small part of CarSwitch, and they are the oldest ads, so they do not represent the whole site.
+
+## Deliverable 2: models
+
+**What does each model do?**
+- **Dummy:** always predicts the average price. Only a reference: a real model must beat it.
+- **Ridge:** price = sum of (weight × feature), with a penalty that keeps weights small. Our best model.
+- **KNN:** averages the prices of the K most similar cars.
+- **Random Forest:** many decision trees on random samples of cars and features, averaged.
+- **XGBoost:** trees built one after another, each fixing the mistakes of the ones before.
+
+**Why these metrics?** MAE is the main one: "on average we are off by X rupees", easy to explain. RMSE punishes
+big mistakes more. R² is the share of price differences we explain. MAPE is the error in percent, fair across cheap
+and expensive cars. We also report the median % error, because a few strange ads pull MAPE up.
+
+**Why log(price)?** Prices are right-skewed (skew 3.2). On the log scale they are almost symmetric, and a 10%
+mistake counts the same for a cheap and an expensive car. `TransformedTargetRegressor` turns predictions back into PKR.
+
+**How did we prevent leakage?** We dropped `price_lakh`, `price_local` and `currency` (they are the price in
+another form), IDs and columns that copy `country`. We split train/test first, put imputing, scaling and encoding
+inside one Pipeline (so CV re-learns them on the training folds only), and used the test set once.
+
+**Why a random split, not a time split?** 239 of 288 ads have no ad date, so the data cannot be sorted by time.
+We stratify by country so both parts have the same share of UAE cars.
+
+**Preprocessing comparison:** KNNImputer was slightly better than the median for missing engine size.
+StandardScaler was much better for KNN (15.5 vs 18.3 lakh MAE), because without it mileage decides who the
+neighbours are. Ridge was a little better without scaling, but the KNN loss was larger.
+
+**Tuning results:** tuning improved every model. Ridge improved most (14.8 → 12.2 lakh, 17.7%), mainly because
+rare car models kept their own column (`min_frequency` 1). XGBoost was a close second (12.6 lakh). We chose Ridge:
+lowest MAE, and the simplest to explain.
+
+**Test result:** MAE 10.1 lakh, R² 0.78, median error 26% on 58 cars. Better than CV (12.2) by luck of which
+cars are in the small test set.
+
+**Why do all three cars lose the same 27% in the depreciation chart?** Ridge works on log(price), so one extra
+year removes the same percentage for every car.
+
+**Limitations:** UAE cars (MAPE 76%), rare models (57%), luxury, very old and very cheap cars. Only 288 cars,
+asking prices not sale prices, no condition or assembly data. Do not trust a prediction for a model with fewer than
+5 training ads, a year or mileage outside the training data, a price outside the training range, or a UAE car.

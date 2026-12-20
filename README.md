@@ -68,3 +68,31 @@ Do not run `carswitch_scraper.py` again without permission from CarSwitch.
 | `dataset/processed/` | Clean dataset and the log of cleaning steps |
 | `notebooks/` | Cleaning and EDA notebooks |
 | `docs/` | Report, sources, data dictionary, viva notes and chart images |
+
+## Deliverable 2: model training and tuning
+
+The notebook `notebooks/model_training_tuning.ipynb` compares five models (Dummy, Ridge, KNN, Random Forest,
+XGBoost), tunes them and tests the best one once. **Best model: tuned Ridge**, test MAE about 10.1 lakh PKR,
+R² 0.78, median error 26% (58 test cars). Details and limitations are in the notebook and in
+`docs/Used_Car_Price_Intelligence_Deliverable2.docx`.
+
+**Run the notebook:** activate `.venv`, run `pip install -r requirements.txt`, open the notebook and choose
+"Restart & Run All". It takes about 2 minutes, mostly for tuning.
+
+| Where | What |
+|---|---|
+| `models/final_price_model.joblib` | Saved final pipeline (preparation + model) |
+| `models/model_metadata.json` | Features, best settings, scores, training ranges and ads per make/model |
+| `results/` | Preprocessing comparison, results before and after tuning, comparison table, test results |
+| `docs/figures/d2/` | Charts for the report |
+| `src/modeling/predict.py` | Predicts the price of one car |
+| `src/reports/build_report_d2.py` | Creates the Deliverable 2 Word document |
+
+**Predict one car:**
+
+```
+python src/modeling/predict.py --make Toyota --model Corolla --year 2015 --mileage 90000
+```
+
+Optional: `--country`, `--city`, `--color`, `--fuel-type`, `--transmission`, `--engine-cc`. The script prints a
+warning when the prediction should not be trusted (rare model, year or mileage outside the training data, UAE car).
