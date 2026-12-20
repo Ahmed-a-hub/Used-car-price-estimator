@@ -121,7 +121,13 @@ doc.styles["Normal"].paragraph_format.space_after = Pt(6)
 for level, size in ((1, 16), (2, 13)):
     style = doc.styles[f"Heading {level}"]
     style.font.size = Pt(size)
-    style.font.color.rgb = RGBColor(0, 0, 0)
+    # The template's blue is a theme colour, and Word prefers it over our black, so remove it first.
+    # It is stored twice: in the heading style and in its linked "Heading Char" style.
+    linked = next(x for x in doc.styles if x.name == f"Heading {level} Char")
+    for heading_style in (style, linked):
+        for color in heading_style.element.rPr.findall(qn("w:color")):
+            heading_style.element.rPr.remove(color)
+        heading_style.font.color.rgb = RGBColor(0, 0, 0)
 doc.styles["Caption"].font.color.rgb = RGBColor(0x55, 0x55, 0x55)
 doc.styles["Caption"].font.size = Pt(9.5)
 
