@@ -1,0 +1,5 @@
+Model,MAE_before_pkr,MAE_after_pkr,Improvement_pkr,Improvement_pct,R2_before,R2_after
+Ridge,1476659.0,1215825.0,260835.0,17.7,0.39,0.533
+KNN,1552474.0,1432729.0,119745.0,7.7,0.328,0.421
+Random Forest,1403636.0,1343344.0,60291.0,4.3,0.414,0.442
+XGBoost,1413944.0,1259944.0,154000.0,10.9,0.404,0.549
