@@ -66,7 +66,7 @@ def table(headers, rows, widths):
         run = cell.paragraphs[0].add_run(text)
         run.bold = True
         run.font.color.rgb = RGBColor(255, 255, 255)
-        shade(cell, "1B4F8A")
+        shade(cell, "000000")
     repeat = OxmlElement("w:tblHeader")
     repeat.set(qn("w:val"), "true")
     t.rows[0]._tr.get_or_add_trPr().append(repeat)
@@ -121,7 +121,7 @@ doc.styles["Normal"].paragraph_format.space_after = Pt(6)
 for level, size in ((1, 16), (2, 13)):
     style = doc.styles[f"Heading {level}"]
     style.font.size = Pt(size)
-    style.font.color.rgb = RGBColor(0x1B, 0x4F, 0x8A)
+    style.font.color.rgb = RGBColor(0, 0, 0)
 doc.styles["Caption"].font.color.rgb = RGBColor(0x55, 0x55, 0x55)
 doc.styles["Caption"].font.size = Pt(9.5)
 
@@ -147,9 +147,9 @@ for text, size, bold in (
     ("Deliverable 2: Model Training and Tuning", 14, False),
     ("", 12, False),
     ("Group members", 12, True),
-    ("M. Ahmed Nadeem", 12, False),
-    ("M. Nouman Altaf", 12, False),
-    ("Rana Abdullah", 12, False),
+    ("M. Ahmed Nadeem (F2024065350)", 12, False),
+    ("M. Nouman Altaf (F2024065322)", 12, False),
+    ("Rana Abdullah (F2024065244)", 12, False),
     ("", 12, False),
     (REPO, 11, False),
     (f"{date.today():%d %B %Y}", 11, False),
@@ -160,17 +160,17 @@ for text, size, bold in (
     r.bold = bold
     r.font.size = Pt(size)
     if size == 26:
-        r.font.color.rgb = RGBColor(0x1B, 0x4F, 0x8A)
+        r.font.color.rgb = RGBColor(0, 0, 0)
 doc.add_page_break()
 
 # --- 2. Members ----------------------------------------------------------------
 doc.add_heading("1. Group Members and Roles", 1)
 table(["Member", "Role", "Deliverable 2 responsibility"], [
-    ["M. Ahmed Nadeem", "Team lead & data engineer",
+    ["M. Ahmed Nadeem (F2024065350)", "Team lead & data engineer",
      "Repository, data loading and train/test split, saving the final model, prediction script"],
-    ["M. Nouman Altaf", "Machine learning lead",
+    ["M. Nouman Altaf (F2024065322)", "Machine learning lead",
      "Feature selection, model training, hyperparameter tuning, model comparison"],
-    ["Rana Abdullah", "Evaluation & documentation lead",
+    ["Rana Abdullah (F2024065244)", "Evaluation & documentation lead",
      "Metrics, error analysis, limitations, charts, Deliverable 2 report"],
 ], [3.8, 4.2, 8.5])
 
