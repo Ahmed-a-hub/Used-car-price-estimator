@@ -13,3 +13,6 @@ jupyter
 
 # Final Word document
 python-docx
+scikit-learn
+joblib
+xgboost
