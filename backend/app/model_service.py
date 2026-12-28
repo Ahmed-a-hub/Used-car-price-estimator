@@ -31,11 +31,12 @@ KNOWN = {
     for feature, values in zip(META["categorical_features"], PREPARE.named_transformers_["text"].categories_)
 }
 
-# Which cities belong to which country (the clean dataset has both columns).
-_ads = pd.read_csv(ROOT / "dataset/processed/used_cars_clean.csv", usecols=["country", "city"])
+# The clean dataset tells us which cities belong to which country, and how common each city and colour is.
+_ads = pd.read_csv(ROOT / "dataset/processed/used_cars_clean.csv", usecols=["country", "city", "color"])
 CITIES_BY_COUNTRY = {
     country: sorted(set(group["city"]) & set(KNOWN["city"])) for country, group in _ads.groupby("country")
 }
+ADS_BY_VALUE = {column: _ads[column].value_counts().to_dict() for column in ("city", "color")}
 COMMON_CITY = _ads.groupby("country")["city"].agg(lambda cities: cities.mode()[0]).to_dict()
 
 # The dataset has no "imported" or "luxury" column, so these two short lists are our own choice.
@@ -84,6 +85,12 @@ def trust_warnings(car, price):
     if seen < MIN_ADS:
         warnings.append(f"Only {seen} {'ad' if seen == 1 else 'ads'} for {name} in our training data. "
                         "Treat this estimate with caution.")
+    # The model learned the effect of a rare city or colour from very few cars, so it can be far too big.
+    for column, label in (("city", "from"), ("color", "in")):
+        count = ADS_BY_VALUE[column].get(car[column], 0)
+        if count < MIN_ADS:
+            warnings.append(f"Only {count} {'ad' if count == 1 else 'ads'} {label} {car[column]} in our data. "
+                            "This can change the estimate too much.")
     first, last = RANGES["year"]
     if not first <= car["year"] <= last:
         warnings.append(f"Year {car['year']} is outside our training data ({first} to {last}).")

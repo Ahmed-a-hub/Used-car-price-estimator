@@ -61,6 +61,7 @@ export default function About() {
               <li><strong>Rare models:</strong> fewer than 5 ads of the same model in our training data.</li>
               <li><strong>Luxury and imported cars:</strong> few examples and large price differences. We do not know the import year or auction grade.</li>
               <li><strong>Cars in the UAE:</strong> only 49 ads, so the result is a rough guide.</li>
+              <li><strong>Rare cities and colours:</strong> with fewer than 5 ads, one unusual car can change the estimate a lot.</li>
               <li><strong>Very old cars:</strong> their price depends on condition, which ads do not describe clearly.</li>
               <li><strong>Very high mileage:</strong> above 500,000 km the model has no examples.</li>
               <li><strong>Cheap cars:</strong> an average error of {data.model.mae_lakh} lakh is large compared with the price of a small old car.</li>

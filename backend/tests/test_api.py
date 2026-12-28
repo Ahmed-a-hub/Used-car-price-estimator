@@ -66,6 +66,13 @@ def test_rare_luxury_uae_car_has_warnings():
     assert "Only 1 ad for BMW X7" in result["warnings"][0]
 
 
+@pytest.mark.parametrize("field, value", [("city", "Sheikhupura"), ("color", "Orange")])
+def test_rare_city_or_colour_has_a_warning(field, value):
+    result = client.post("/api/predict", json=CAR | {field: value}).json()
+    assert result["confidence"] == "Low"
+    assert value in result["warnings"][0]
+
+
 def test_cheap_car_range_is_never_negative():
     result = client.post("/api/predict", json=CAR | {"make": "Suzuki", "model": "Mehran", "year": 1995}).json()
     assert 0 < result["range_low_pkr"] <= result["price_pkr"]
