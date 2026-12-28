@@ -126,3 +126,53 @@ def predict(car):
         "warnings": warnings,
         "notes": notes,
     }
+
+
+# --- Depreciation ----------------------------------------------------------------
+KM_PER_YEAR = 15_000
+
+
+def imputed_engine(car):
+    """The engine size the pipeline's KNN imputer would fill in for this car."""
+    numbers = PREPARE.named_transformers_["numbers"]
+    column = META["numeric_features"].index("engine_cc")
+    scaled = numbers.transform(to_features([car])[META["numeric_features"]])[0, column]
+    scaler = numbers.named_steps["scale"]
+    return scaled * scaler.scale_[column] + scaler.mean_[column]  # undo the scaling
+
+
+def depreciation(car):
+    """Estimated value now and after 1 to 5 years: age +1 and mileage +15,000 km each year."""
+    car, notes = fill_optional(car)
+    if car["engine_cc"] is None:
+        # Keep one engine size for all years. Otherwise the imputer picks a new one as the car gets older.
+        car["engine_cc"] = imputed_engine(car)
+    # One year older is the same for the model as being built one year earlier.
+    future = [{**car, "year": car["year"] - i, "mileage_km": car["mileage_km"] + i * KM_PER_YEAR} for i in range(6)]
+    prices = predict_prices(future)
+    warnings = trust_warnings(car, prices[0])
+    if future[-1]["mileage_km"] > RANGES["mileage_km"][1] >= car["mileage_km"]:
+        warnings.append("In later years the mileage goes above our training data, so those values are less reliable.")
+    return {
+        "years": [
+            {"years_from_now": i, "mileage_km": round(future[i]["mileage_km"]), "price_pkr": round(price),
+             "price_lakh": round(price / LAKH, 1), "lost_pct": round((1 - price / prices[0]) * 100, 1)}
+            for i, price in enumerate(prices)
+        ],
+        "confidence": confidence_level(warnings),
+        "warnings": warnings,
+        "notes": notes,
+    }
+
+
+def options():
+    """Dropdown values for the frontend forms."""
+    return {
+        "countries": KNOWN["country"],
+        "makes": sorted(MODELS_BY_MAKE, key=str.lower),
+        "models_by_make": {make: sorted(models) for make, models in MODELS_BY_MAKE.items()},
+        "fuel_types": KNOWN["fuel_type"],
+        "transmissions": KNOWN["transmission"],
+        "cities_by_country": CITIES_BY_COUNTRY,
+        "colors": KNOWN["color"],
+    }

@@ -12,7 +12,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from . import model_service
-from .schemas import CarInput, Prediction, friendly_errors
+from .insights import INSIGHTS
+from .schemas import CarInput, Depreciation, Prediction, friendly_errors, input_limits
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -53,3 +54,18 @@ def health():
 @app.post("/api/predict", response_model=Prediction)
 def predict(car: CarInput):
     return model_service.predict(car.model_dump())
+
+
+@app.post("/api/depreciation", response_model=Depreciation)
+def depreciation(car: CarInput):
+    return model_service.depreciation(car.model_dump())
+
+
+@app.get("/api/options")
+def options():
+    return {**model_service.options(), **input_limits()}
+
+
+@app.get("/api/insights")
+def insights():
+    return INSIGHTS

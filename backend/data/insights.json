@@ -1,0 +1,370 @@
+{
+  "total_ads": 288,
+  "ads_per_source": [
+    {
+      "name": "Motors.pk",
+      "country": "Pakistan",
+      "ads": 239
+    },
+    {
+      "name": "CarSwitch",
+      "country": "UAE",
+      "ads": 49
+    }
+  ],
+  "ad_dates": {
+    "first": "2025-07-08",
+    "last": "2026-07-17",
+    "ads_with_date": 49,
+    "scraped": "December 2026"
+  },
+  "price_by_make": [
+    {
+      "name": "Audi",
+      "average_lakh": 115.5,
+      "median_lakh": 115.5,
+      "ads": 2
+    },
+    {
+      "name": "Mercedes-Benz",
+      "average_lakh": 96.4,
+      "median_lakh": 62.0,
+      "ads": 4
+    },
+    {
+      "name": "Toyota",
+      "average_lakh": 45.8,
+      "median_lakh": 32.0,
+      "ads": 52
+    },
+    {
+      "name": "Kia",
+      "average_lakh": 34.2,
+      "median_lakh": 31.8,
+      "ads": 8
+    },
+    {
+      "name": "Honda",
+      "average_lakh": 27.0,
+      "median_lakh": 24.5,
+      "ads": 53
+    },
+    {
+      "name": "Suzuki",
+      "average_lakh": 15.2,
+      "median_lakh": 13.5,
+      "ads": 83
+    },
+    {
+      "name": "Hyundai",
+      "average_lakh": 14.5,
+      "median_lakh": 9.4,
+      "ads": 4
+    },
+    {
+      "name": "Nissan",
+      "average_lakh": 14.0,
+      "median_lakh": 11.0,
+      "ads": 3
+    },
+    {
+      "name": "Daihatsu",
+      "average_lakh": 12.6,
+      "median_lakh": 10.5,
+      "ads": 19
+    },
+    {
+      "name": "FAW",
+      "average_lakh": 12.4,
+      "median_lakh": 13.0,
+      "ads": 4
+    }
+  ],
+  "price_vs_age": [
+    {
+      "age": "0-3",
+      "pakistan_lakh": 26.5,
+      "pakistan_ads": 7,
+      "uae_lakh": 85.4,
+      "uae_ads": 16
+    },
+    {
+      "age": "4-6",
+      "pakistan_lakh": 34.5,
+      "pakistan_ads": 48,
+      "uae_lakh": 67.3,
+      "uae_ads": 9
+    },
+    {
+      "age": "7-9",
+      "pakistan_lakh": 28.8,
+      "pakistan_ads": 32,
+      "uae_lakh": 35.7,
+      "uae_ads": 9
+    },
+    {
+      "age": "10-12",
+      "pakistan_lakh": 26.6,
+      "pakistan_ads": 34,
+      "uae_lakh": 15.9,
+      "uae_ads": 14
+    },
+    {
+      "age": "13-15",
+      "pakistan_lakh": 19.2,
+      "pakistan_ads": 24,
+      "uae_lakh": 10.5,
+      "uae_ads": 1
+    },
+    {
+      "age": "16-20",
+      "pakistan_lakh": 12.0,
+      "pakistan_ads": 47,
+      "uae_lakh": null,
+      "uae_ads": 0
+    },
+    {
+      "age": "21-25",
+      "pakistan_lakh": 10.8,
+      "pakistan_ads": 19,
+      "uae_lakh": null,
+      "uae_ads": 0
+    },
+    {
+      "age": "26+",
+      "pakistan_lakh": 4.2,
+      "pakistan_ads": 28,
+      "uae_lakh": null,
+      "uae_ads": 0
+    }
+  ],
+  "price_by_fuel": [
+    {
+      "name": "Petrol",
+      "average_lakh": 27.9,
+      "median_lakh": 20.0,
+      "ads": 225
+    },
+    {
+      "name": "CNG",
+      "average_lakh": 6.0,
+      "median_lakh": 6.7,
+      "ads": 7
+    },
+    {
+      "name": "Diesel",
+      "average_lakh": 36.6,
+      "median_lakh": 37.0,
+      "ads": 4
+    },
+    {
+      "name": "Electric",
+      "average_lakh": 119.0,
+      "median_lakh": 119.0,
+      "ads": 2
+    },
+    {
+      "name": "LPG",
+      "average_lakh": 7.2,
+      "median_lakh": 7.2,
+      "ads": 1
+    }
+  ],
+  "price_by_transmission": [
+    {
+      "name": "Manual",
+      "average_lakh": 16.1,
+      "median_lakh": 12.3,
+      "ads": 129
+    },
+    {
+      "name": "Automatic",
+      "average_lakh": 42.0,
+      "median_lakh": 31.5,
+      "ads": 110
+    }
+  ],
+  "ads_by_city": [
+    {
+      "name": "Karachi",
+      "ads": 94
+    },
+    {
+      "name": "Lahore",
+      "ads": 58
+    },
+    {
+      "name": "Dubai",
+      "ads": 38
+    },
+    {
+      "name": "Islamabad",
+      "ads": 20
+    },
+    {
+      "name": "Rawalpindi",
+      "ads": 16
+    },
+    {
+      "name": "Faisalabad",
+      "ads": 11
+    },
+    {
+      "name": "Multan",
+      "ads": 7
+    },
+    {
+      "name": "Abu Dhabi",
+      "ads": 6
+    },
+    {
+      "name": "Sharjah",
+      "ads": 4
+    },
+    {
+      "name": "Okara",
+      "ads": 4
+    }
+  ],
+  "top_models": [
+    {
+      "name": "Toyota Corolla",
+      "ads": 35
+    },
+    {
+      "name": "Honda Civic",
+      "ads": 30
+    },
+    {
+      "name": "Suzuki Alto",
+      "ads": 27
+    },
+    {
+      "name": "Honda City",
+      "ads": 20
+    },
+    {
+      "name": "Suzuki Mehran",
+      "ads": 13
+    },
+    {
+      "name": "Suzuki Cultus",
+      "ads": 12
+    },
+    {
+      "name": "Suzuki Wagon R",
+      "ads": 8
+    },
+    {
+      "name": "Daihatsu Mira",
+      "ads": 7
+    },
+    {
+      "name": "Daihatsu Cuore",
+      "ads": 7
+    },
+    {
+      "name": "Suzuki Swift",
+      "ads": 7
+    }
+  ],
+  "ads_per_month": [
+    {
+      "name": "2025-07",
+      "ads": 4
+    },
+    {
+      "name": "2025-09",
+      "ads": 1
+    },
+    {
+      "name": "2025-10",
+      "ads": 2
+    },
+    {
+      "name": "2025-11",
+      "ads": 3
+    },
+    {
+      "name": "2026-01",
+      "ads": 2
+    },
+    {
+      "name": "2026-02",
+      "ads": 2
+    },
+    {
+      "name": "2026-03",
+      "ads": 1
+    },
+    {
+      "name": "2026-05",
+      "ads": 3
+    },
+    {
+      "name": "2026-06",
+      "ads": 9
+    },
+    {
+      "name": "2026-07",
+      "ads": 22
+    }
+  ],
+  "model": {
+    "name": "Ridge",
+    "features": [
+      "car_age",
+      "mileage_km",
+      "mileage_per_year",
+      "engine_cc",
+      "country",
+      "make",
+      "model",
+      "fuel_type",
+      "transmission",
+      "city",
+      "color"
+    ],
+    "train_rows": 230,
+    "test_rows": 58,
+    "mae_lakh": 10.1,
+    "rmse_lakh": 16.9,
+    "r2": 0.777,
+    "mape_pct": 37.4,
+    "median_pct_error": 26.3
+  },
+  "tuning": [
+    {
+      "model": "Ridge",
+      "before_lakh": 14.8,
+      "after_lakh": 12.2,
+      "improvement_pct": 17.7,
+      "r2_before": 0.39,
+      "r2_after": 0.533
+    },
+    {
+      "model": "KNN",
+      "before_lakh": 15.5,
+      "after_lakh": 14.3,
+      "improvement_pct": 7.7,
+      "r2_before": 0.328,
+      "r2_after": 0.421
+    },
+    {
+      "model": "Random Forest",
+      "before_lakh": 14.0,
+      "after_lakh": 13.4,
+      "improvement_pct": 4.3,
+      "r2_before": 0.414,
+      "r2_after": 0.442
+    },
+    {
+      "model": "XGBoost",
+      "before_lakh": 14.1,
+      "after_lakh": 12.6,
+      "improvement_pct": 10.9,
+      "r2_before": 0.404,
+      "r2_after": 0.549
+    }
+  ]
+}

@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field, field_validator
 from . import model_service as service
 
 MIN_YEAR = service.RANGES["year"][0]
+MAX_MILEAGE = 1_000_000
+MIN_ENGINE, MAX_ENGINE = 600, 8000
 
 
 def must_be_known(value, known, label):
@@ -20,11 +22,11 @@ class CarInput(BaseModel):
     make: str
     model: str
     year: int
-    mileage_km: float = Field(ge=0, le=1_000_000)
+    mileage_km: float = Field(ge=0, le=MAX_MILEAGE)
     fuel_type: str
     transmission: str
     # Optional fields: they may be missing or null.
-    engine_cc: float | None = Field(default=None, ge=600, le=8000)
+    engine_cc: float | None = Field(default=None, ge=MIN_ENGINE, le=MAX_ENGINE)
     city: str | None = None
     color: str | None = None
 
@@ -76,6 +78,27 @@ class Prediction(BaseModel):
     confidence: str
     warnings: list[str]
     notes: list[str]
+
+
+class YearValue(BaseModel):
+    years_from_now: int
+    mileage_km: int
+    price_pkr: int
+    price_lakh: float
+    lost_pct: float
+
+
+class Depreciation(BaseModel):
+    years: list[YearValue]
+    confidence: str
+    warnings: list[str]
+    notes: list[str]
+
+
+def input_limits():
+    """The number limits, so that the frontend checks the same rules as the backend."""
+    return {"min_year": MIN_YEAR, "max_year": date.today().year, "max_mileage_km": MAX_MILEAGE,
+            "min_engine_cc": MIN_ENGINE, "max_engine_cc": MAX_ENGINE}
 
 
 def friendly_errors(errors):
