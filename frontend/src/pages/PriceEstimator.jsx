@@ -10,7 +10,7 @@ function Result({ car, result }) {
   return (
     <section className="card">
       <h2>{car.year} {car.make} {car.model}</h2>
-      <p className="big-number">{result.price_lakh} lakh</p>
+      <p className="big-number">{result.price_lakh.toFixed(1)} lakh</p>
       <p>{rupees(result.price_pkr)}</p>
       <p>Price range: <strong>{rupees(result.range_low_pkr)}</strong> to <strong>{rupees(result.range_high_pkr)}</strong></p>
       <TrustNotes result={result} />
