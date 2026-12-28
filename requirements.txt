@@ -11,8 +11,9 @@ seaborn
 plotly
 jupyter
 
-# Final Word document
+# Word reports and slides
 python-docx
+python-pptx
 scikit-learn
 joblib
 xgboost

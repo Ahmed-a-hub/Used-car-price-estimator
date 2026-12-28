@@ -1,98 +1,140 @@
 # Used Car Price Intelligence & Market Analytics System
 
-An AI-driven platform for multi-source used-car price estimation, historical price
-trend analysis, vehicle depreciation prediction and used-car market demand
-forecasting. It uses ads from Pakistan (Motors.pk) and, as a second market, the
-United Arab Emirates (CarSwitch). `docs/data_sources.md` explains why we chose them.
+A web application that estimates the asking price of a used car in Pakistan or the UAE, shows how its value may fall
+over 5 years, and explains the used-car market with charts. It learned from real online ads that we collected
+ourselves, and it warns the user when an estimate should not be trusted.
 
-This is a university Data Science semester project. **Deliverable 1** covers data
-collection, data cleaning and exploratory data analysis (EDA). No models are
-trained yet.
+University semester project for **CS4135 Data Science Technologies**.
+
+## Public link
+
+- **Application:** https://used-car-price-pk.onrender.com
+- **API health check:** https://used-car-price-pk-api.onrender.com/api/health
+
+The free server sleeps when nobody uses it. The first request can take up to about a minute.
 
 ## Team and roles
 
-| Member | Role |
+| Member | Role | Deliverable 3 responsibility |
+|---|---|---|
+| M. Ahmed Nadeem (F2024065350) | Team lead & backend engineer | FastAPI backend, model loading, deployment on Render, README |
+| M. Nouman Altaf (F2024065322) | ML integration lead | Prediction logic, input validation, confidence warnings, insights data, API tests |
+| Rana Abdullah (F2024065244) | Frontend & documentation lead | React frontend, charts, About page, final report, presentation slides |
+
+## Results in short
+
+| | |
 |---|---|
-| M. Ahmed Nadeem | Team lead & data engineer: GitHub repository, Motors.pk scraper, merging sources. Later: Python backend (FastAPI) and deployment |
-| M. Nouman Altaf | Data cleaning lead: CarSwitch scraper, cleaning notebook, clean dataset. Later: feature selection, model training and tuning |
-| Rana Abdullah | EDA & documentation lead: EDA notebook, charts, data dictionary, reports. Later: React frontend and charts |
+| Data | 288 clean ads: 239 from [Motors.pk](https://www.motors.pk) (Pakistan), 49 from [CarSwitch](https://carswitch.com) (UAE) |
+| Best model | Tuned Ridge Regression, chosen from four models |
+| Test result | Average error (MAE) 10.1 lakh PKR, R² 0.78, median error 26% (58 test cars) |
 
-## Status of the data
+**The course asks for 2,500 records and we have 288.** Large Pakistani sites forbid scraping and CarSwitch stopped
+answering our scraper. No data was invented. See `docs/data_sources.md`.
 
-**The dataset does not have 2,500 records yet.** The exact counts are in
-`dataset/processed/cleaning_log.csv`. All rows are real ads. Large Pakistani sites forbid
-scraping and CarSwitch stopped answering our scraper, so we need written permission or
-another source. Details are in `docs/data_sources.md`.
+## Screenshots
 
-## Sources
-
-| Source | Country |
+| Page | Image |
 |---|---|
-| [Motors.pk](https://www.motors.pk) | Pakistan |
-| [CarSwitch](https://carswitch.com) | United Arab Emirates |
+| Home | [home.png](docs/figures/d3/home.png) |
+| Price Estimator | [estimator.png](docs/figures/d3/estimator.png) |
+| Invalid input | [invalid_input.png](docs/figures/d3/invalid_input.png) |
+| Depreciation | [depreciation.png](docs/figures/d3/depreciation.png) |
+| Market Insights | [insights.png](docs/figures/d3/insights.png) |
+| About | [about.png](docs/figures/d3/about.png) |
 
-Exchange rate: [Rates By Exchange Rate API](https://www.exchangerate-api.com).
+## Run the application on your computer
 
-## How to run
+You need Python 3.14 and Node.js 20 or newer. The commands are for Windows and start in the project folder.
 
-You need Python 3.11 or newer. Run these commands in the project folder (Windows):
+**1. Backend** (first terminal):
 
 ```
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
+cd backend
+uvicorn app.main:app --reload
 ```
 
-To repeat the analysis with the data in this project:
+Open http://127.0.0.1:8000/docs to try the API.
 
-1. `python src/scraping/merge_sources.py`
-2. Open `notebooks/cleaning_used_cars.ipynb` and run all cells.
-3. Open `notebooks/eda_used_cars.ipynb` and run all cells.
-4. `python src/reports/build_report.py` creates the Word document.
+**2. Frontend** (second terminal):
 
-To collect new ads (first read `docs/data_sources.md`):
+```
+cd frontend
+npm install
+npm run dev
+```
 
-1. `python src/scraping/robots_check.py`
-2. `python src/scraping/motorspk_scraper.py --resume`
+Open http://localhost:5173.
 
-`--limit 20` opens only 20 ads, for a test. `--resume` keeps the ads that are already saved.
-Do not run `carswitch_scraper.py` again without permission from CarSwitch.
+| Setting | Where | Meaning |
+|---|---|---|
+| `VITE_API_URL` | frontend, see `frontend/.env.example` | Address of the backend. Default: `http://127.0.0.1:8000` |
+| `ALLOWED_ORIGINS` | backend | Public frontend address that may call the API. Localhost always works |
+
+## Run the tests
+
+```
+cd backend
+python -m pytest
+```
+
+## API
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/health` | Shows that the server is running |
+| `GET /api/options` | Dropdown values and number limits |
+| `POST /api/predict` | Estimated price, price range, confidence level and warnings |
+| `POST /api/depreciation` | Estimated value now and after 1 to 5 years |
+| `GET /api/insights` | Numbers for the charts |
+
+Wrong or missing input returns HTTP 422 with one short message for each wrong field.
+
+## Deployment
+
+`render.yaml` creates both services on [Render](https://render.com): sign in with GitHub, choose **New > Blueprint** and
+select this repository. If Render gives a service a different address, change the two URLs in `render.yaml` and push.
 
 ## Folders
 
 | Folder | What is inside |
 |---|---|
-| `src/scraping/` | robots.txt check, the two scrapers and the merge script |
-| `src/reports/` | Script that creates the Word document |
-| `dataset/raw/` | Ads exactly as collected, and the log of every request |
-| `dataset/processed/` | Clean dataset and the log of cleaning steps |
-| `notebooks/` | Cleaning and EDA notebooks |
-| `docs/` | Report, sources, data dictionary, viva notes and chart images |
+| `backend/app/` | `main.py` (routes), `schemas.py` (input checks), `model_service.py` (model, warnings), `insights.py` (chart data) |
+| `backend/scripts/` | `build_insights.py` creates `backend/data/insights.json` from the clean dataset |
+| `backend/tests/` | API tests |
+| `frontend/src/` | React app: `pages/`, `components/` and `api.js` (calls to the backend) |
+| `models/` | Saved model and its metadata |
+| `results/` | Model comparison, tuning and test results |
+| `notebooks/` | Cleaning, EDA and model training |
+| `dataset/` | `raw/` ads as collected, `processed/` clean dataset and cleaning log |
+| `src/scraping/` | robots.txt check, scrapers and merge script |
+| `src/modeling/` | `predict.py`: predict one car in the terminal |
+| `src/reports/` | Scripts that create the Word reports and the slides |
+| `docs/` | Reports, slides, demo script, viva notes, data dictionary and charts |
 
-## Deliverable 2: model training and tuning
+## Repeat the earlier deliverables
 
-The notebook `notebooks/model_training_tuning.ipynb` compares five models (Dummy, Ridge, KNN, Random Forest,
-XGBoost), tunes them and tests the best one once. **Best model: tuned Ridge**, test MAE about 10.1 lakh PKR,
-R² 0.78, median error 26% (58 test cars). Details and limitations are in the notebook and in
-`docs/Used_Car_Price_Intelligence_Deliverable2.docx`.
+First run `pip install -r requirements.txt` in the activated `.venv`.
 
-**Run the notebook:** activate `.venv`, run `pip install -r requirements.txt`, open the notebook and choose
-"Restart & Run All". It takes about 2 minutes, mostly for tuning.
+**Data and EDA (Deliverable 1):**
 
-| Where | What |
-|---|---|
-| `models/final_price_model.joblib` | Saved final pipeline (preparation + model) |
-| `models/model_metadata.json` | Features, best settings, scores, training ranges and ads per make/model |
-| `results/` | Preprocessing comparison, results before and after tuning, comparison table, test results |
-| `docs/figures/d2/` | Charts for the report |
-| `src/modeling/predict.py` | Predicts the price of one car |
-| `src/reports/build_report_d2.py` | Creates the Deliverable 2 Word document |
+1. `python src/scraping/merge_sources.py`
+2. Run all cells of `notebooks/cleaning_used_cars.ipynb`, then `notebooks/eda_used_cars.ipynb`.
 
-**Predict one car:**
+To collect new ads, first read `docs/data_sources.md`, then run `python src/scraping/robots_check.py` and
+`python src/scraping/motorspk_scraper.py --resume` (`--limit 20` opens only 20 ads, for a test).
+Do not run `carswitch_scraper.py` again without permission from CarSwitch.
+
+**Model training (Deliverable 2):** run all cells of `notebooks/model_training_tuning.ipynb` (about 2 minutes).
+Predict one car in the terminal:
 
 ```
 python src/modeling/predict.py --make Toyota --model Corolla --year 2015 --mileage 90000
 ```
 
-Optional: `--country`, `--city`, `--color`, `--fuel-type`, `--transmission`, `--engine-cc`. The script prints a
-warning when the prediction should not be trusted (rare model, year or mileage outside the training data, UAE car).
+**Documents:** `python src/reports/build_final_report.py` and `python src/reports/build_slides.py` (needs `python-pptx`).
+
+Exchange rate: [Rates By Exchange Rate API](https://www.exchangerate-api.com).
