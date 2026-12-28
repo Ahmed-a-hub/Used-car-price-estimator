@@ -48,6 +48,9 @@ for row in price_vs_age:
     row["pakistan_ads"], row["uae_ads"] = int(row["pakistan_ads"]), int(row["uae_ads"])
 
 dated = ads.dropna(subset=["ad_date"])
+# Months without ads must show as 0, not disappear from the chart.
+months = pd.period_range(dated["ad_month"].min(), dated["ad_month"].max(), freq="M").astype(str)
+per_month = dated["ad_month"].value_counts().reindex(months, fill_value=0)
 insights = {
     "total_ads": len(ads),
     "ads_per_source": [
@@ -63,7 +66,7 @@ insights = {
     "price_by_transmission": records(price_by(pakistan, "transmission").sort_values("ads", ascending=False)),
     "ads_by_city": records(count_by(ads.loc[ads["city"] != "Unknown", "city"], 10)),
     "top_models": records(count_by(ads["make"] + " " + ads["model"], 10)),
-    "ads_per_month": records(count_by(dated["ad_month"]).sort_values("name")),
+    "ads_per_month": [{"name": month, "ads": int(count)} for month, count in per_month.items()],
     "model": {
         "name": meta["model_name"],
         "features": meta["features"],

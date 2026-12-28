@@ -91,3 +91,9 @@ th { color: var(--muted); font-weight: 600; }
 
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* Market Insights */
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.chart-card > p { margin-top: .75rem; }
+summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 860px) { .chart-grid { grid-template-columns: minmax(0, 1fr); } }
