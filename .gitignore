@@ -11,3 +11,13 @@ cache/
 
 # Submission zip
 *.zip
+
+# Backend tests, frontend packages and build output
+.pytest_cache/
+node_modules/
+dist/
+
+# Local settings and secrets (.env.example is allowed)
+.env
+.env.*
+!.env.example
